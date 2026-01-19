@@ -1,0 +1,475 @@
+.App {
+  min-height: 100vh;
+  padding: 20px;
+  background: #000000;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 60px;
+  padding: 50px 20px 40px;
+  border-bottom: 1px solid #333333;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #aaaaaa;
+  margin-bottom: 20px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.health-status {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin-top: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.health-status.healthy {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.health-status.warning {
+  background-color: transparent;
+  color: #888888;
+  border-color: #888888;
+}
+
+.health-status.error {
+  background-color: transparent;
+  color: #666666;
+  border-color: #666666;
+}
+
+.main-content {
+  background: #ffffff;
+  border-radius: 0;
+  padding: 60px 50px;
+  box-shadow: 0 0 0 1px #333333;
+  border: 1px solid #333333;
+}
+
+.upload-section {
+  margin-bottom: 40px;
+}
+
+.upload-box {
+  border: 2px dashed #333333;
+  border-radius: 0;
+  padding: 60px 40px;
+  text-align: center;
+  background: #000000;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.upload-box:hover {
+  border-color: #ffffff;
+  background: #0a0a0a;
+}
+
+.upload-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid #ffffff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.upload-box:hover::before {
+  opacity: 0.1;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.upload-icon {
+  color: #ffffff;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.upload-box:hover .upload-icon {
+  opacity: 1;
+}
+
+.upload-placeholder p {
+  font-size: 1rem;
+  color: #aaaaaa;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.file-input-label {
+  display: inline-block;
+  padding: 15px 40px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 10;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.file-input-label:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+}
+
+.file-input-label:active {
+  transform: translateY(0);
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.preview-container {
+  position: relative;
+  display: inline-block;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 500px;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #333333;
+  border: 1px solid #333333;
+  display: block;
+}
+
+.reset-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: 300;
+}
+
+.reset-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: scale(1.1);
+}
+
+.predict-btn {
+  width: 100%;
+  margin-top: 30px;
+  padding: 18px 30px;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.predict-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+}
+
+.predict-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #333333;
+  border-color: #666666;
+}
+
+.error-message {
+  background: #000000;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 0;
+  margin: 30px 0;
+  border-left: 3px solid #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.error-message strong {
+  display: block;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+}
+
+.prediction-section {
+  margin-top: 50px;
+}
+
+.prediction-section h2 {
+  color: #000000;
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.prediction-card {
+  background: #000000;
+  border-radius: 0;
+  padding: 50px;
+  margin-top: 30px;
+  border: 1px solid #333333;
+}
+
+.predicted-class {
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid #333333;
+}
+
+.class-badge {
+  display: inline-block;
+  padding: 20px 50px;
+  border-radius: 0;
+  color: #000000;
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 20px;
+  border: 1px solid #000000;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: #ffffff;
+}
+
+.class-description {
+  font-size: 1rem;
+  color: #aaaaaa;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.confidence {
+  font-size: 2rem;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.probabilities {
+  margin-top: 50px;
+}
+
+.probabilities h3 {
+  color: #ffffff;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.probability-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.probability-item {
+  background: #0a0a0a;
+  padding: 20px;
+  border-radius: 0;
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+}
+
+.probability-item:hover {
+  border-color: #ffffff;
+  background: #1a1a1a;
+}
+
+.probability-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.probability-label {
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.probability-value {
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.probability-bar-container {
+  width: 100%;
+  height: 30px;
+  background: #000000;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid #333333;
+}
+
+.probability-bar {
+  height: 100%;
+  transition: width 0.8s ease;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.info-section {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid #333333;
+}
+
+.info-section h3 {
+  color: #000000;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.info-section p {
+  color: #333333;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.info-section ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 25px 0;
+}
+
+.info-section li {
+  padding: 12px 0;
+  color: #333333;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 300;
+}
+
+.info-section li:last-child {
+  border-bottom: none;
+}
+
+.info-section li strong {
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.note {
+  font-style: normal;
+  color: #666666;
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  .main-content {
+    padding: 30px 20px;
+  }
+
+  .upload-box {
+    padding: 40px 20px;
+  }
+
+  .class-badge {
+    font-size: 1.8rem;
+    padding: 15px 30px;
+    letter-spacing: 2px;
+  }
+
+  .prediction-card {
+    padding: 30px 20px;
+  }
+
+  .probability-item {
+    padding: 15px;
+  }
+}
